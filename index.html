@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Miguel Ruiz Ramírez</title>
+<meta name="description" content="Ingeniero informático especializado en seguridad ofensiva y desarrollo full stack. Málaga.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: elegante y sobrio, un ingeniero que deja hablar al trabajo.
+   IDEA: un informe de auditoría bien encuadernado: portada, hallazgos, anexos.
+   PICTURE: el retrato sobre un halo cobalto, rejilla de puntos y dos órbitas lentas.
+   COLOUR and TYPE: blanco papel, tinta azul noche, cobalto como único acento; Inter Tight + Hanken Grotesk.
+   LAYOUT: portada a dos columnas, ARES a ancho completo con su cadena de fases, resto en columnas calmadas. */
+:root{color-scheme:light dark;
+ --bg:light-dark(#fbfbf9,#0e1120);--bg2:light-dark(#f1f2f6,#151a2e);
+ --ink:light-dark(#151826,#e8eaf3);--mute:light-dark(#5a6072,#a0a7bd);
+ --line:light-dark(#dcdfe8,#2a3150);--acc:light-dark(#2a3ccf,#93a2ff);--acc2:light-dark(#e6e9fb,#1f2747)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Inter Tight",system-ui,sans-serif;font-weight:600;letter-spacing:-.025em;margin:0;line-height:1.05;text-wrap:balance}
+h2{font-size:clamp(34px,4.4vw,50px);margin-bottom:28px}
+h3{font-size:28px}
+p{margin:0 0 14px;max-width:66ch}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(48px,7vw,104px) max(5vw,18px)}
+.band+.band{border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:18px;padding:12px max(5vw,18px);flex-wrap:wrap}
+.mark{font-family:"Inter Tight",sans-serif;font-weight:600;letter-spacing:-.02em;font-size:20px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:20px;flex-wrap:wrap}
+.links a{text-decoration:none;font-size:15px;color:var(--mute)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font:600 13px "Hanken Grotesk",sans-serif;border:0;background:none;color:var(--mute);padding:7px 12px;border-radius:999px;cursor:pointer;min-height:34px}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media(max-width:720px){.links{display:none}}
+
+/* hero */
+.hero{overflow-x:clip}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(46px,7vw,88px);letter-spacing:-.035em;line-height:1}
+.hero h1 span{display:block;font-weight:300;color:var(--mute)}
+.role{font-size:18px;margin:22px 0 14px;font-weight:500}
+.hero p{font-size:17.5px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);text-decoration:none;font-weight:600;font-size:15px}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.btn:hover{border-color:var(--acc);color:var(--acc)}.btn.solid:hover{background:var(--acc);color:#fff}
+.where{margin-top:22px;font-size:14.5px;color:var(--mute)}
+.fig{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:end}
+.aura{position:absolute;inset:10%;border-radius:50%;background:conic-gradient(from 0deg,#2a3ccf,#7b6cff,#7fd0ff,#3b5bff,#2a3ccf);filter:blur(50px);opacity:.5;animation:spin 20s linear infinite}
+.dots{position:absolute;inset:0;background-image:radial-gradient(var(--mute) 1.1px,transparent 1.6px);background-size:16px 16px;opacity:.4;-webkit-mask:radial-gradient(circle,#000 25%,transparent 68%);mask:radial-gradient(circle,#000 25%,transparent 68%)}
+.orbit{position:absolute;inset:13%;border:1px solid color-mix(in srgb,var(--acc) 35%,transparent);border-radius:50%;animation:spin 28s linear infinite}
+.orbit i{position:absolute;top:-6px;left:50%;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 6px color-mix(in srgb,var(--acc) 18%,transparent),0 0 24px var(--acc)}
+.orbit.o2{inset:4%;border-style:dashed;border-color:var(--line);animation-duration:55s;animation-direction:reverse}
+.orbit.o2 i{top:auto;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--ink);box-shadow:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.portrait{position:absolute;inset:21%;border-radius:50%;overflow:hidden;border:6px solid var(--bg);box-shadow:0 30px 70px -28px rgba(30,40,140,.55)}
+.portrait img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+@media(max-width:820px){.hero .wrap{grid-template-columns:1fr}.fig{justify-self:center;max-width:380px;order:-1}}
+
+/* about */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(24px,5vw,80px)}
+.facts{list-style:none;padding:0;margin:8px 0 0;display:grid;gap:0}
+.facts li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.facts b{font-weight:600}
+@media(max-width:820px){.two{grid-template-columns:1fr}}
+
+/* ares */
+.ares{background:var(--bg2)}
+.ares-head{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end;margin-bottom:40px}
+.ares-head h2{font-size:clamp(44px,6vw,76px);margin-bottom:12px}
+.grade{display:flex;align-items:baseline;gap:14px;border-left:1px solid var(--line);padding-left:24px}
+.grade strong{font-family:"Inter Tight",sans-serif;font-weight:300;letter-spacing:-.04em;font-size:clamp(72px,9vw,120px);line-height:.9;color:var(--acc)}
+.grade span{font-size:15px;color:var(--mute);max-width:22ch}
+.chain{list-style:none;padding:0;margin:0 0 44px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border-top:1px solid var(--ink)}
+.chain li{padding:16px 14px 0 0;position:relative;font-size:15px;font-weight:600}
+.chain li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--ink)}
+.chain li:nth-child(4)::before,.chain li:nth-child(5)::before{background:var(--acc);border-color:var(--acc)}
+.chain small{display:block;font-weight:400;color:var(--mute);font-size:13.5px;margin-top:4px;line-height:1.4}
+@media(max-width:860px){.chain{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:26px}}
+@media(max-width:480px){.chain{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.cols3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,44px)}
+.cols3 h3{font-size:24px;margin-bottom:10px}
+.cols3 p{font-size:15.5px;color:var(--mute)}
+@media(max-width:820px){.cols3,.ares-head{grid-template-columns:1fr}.grade{border-left:0;padding-left:0}}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
+.stack li{font-size:13.5px;padding:5px 12px;border-radius:999px;background:var(--acc2);color:var(--ink)}
+
+.demo{margin:0 0 44px}
+.demo video{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:#0b0d16;box-shadow:0 30px 60px -36px rgba(20,30,80,.5)}
+.demo figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.proj video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#1e1e1e;margin:4px 0 16px}
+/* other projects */
+.proj{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.proj article{padding:26px 26px 26px 0;border-bottom:1px solid var(--line)}
+.proj article+article{padding-left:26px;border-left:1px solid var(--line)}
+.proj h3{margin:6px 0 12px;font-size:27px}
+.proj .tag{font-size:13.5px;color:var(--acc);font-weight:600}
+.proj p{font-size:15.5px;color:var(--mute)}
+@media(max-width:860px){.proj{grid-template-columns:1fr}.proj article+article{padding-left:0;border-left:0}}
+
+/* path */
+.path{list-style:none;margin:0;padding:0}
+.path li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
+.path time{font-size:14.5px;color:var(--mute);white-space:nowrap;padding-top:6px}
+.path h3{font-size:26px;margin-bottom:6px}
+.path p{font-size:15.5px;color:var(--mute);margin:0}
+@media(max-width:600px){.path li{grid-template-columns:1fr;gap:4px}}
+
+/* skills */
+.skills{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(20px,3vw,40px)}
+.skills h3{font-size:22px;margin-bottom:12px}
+.skills ul{list-style:none;padding:0;margin:0}
+.skills li{padding:6px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+@media(max-width:860px){.skills{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* contact */
+.contact{background:var(--ink);color:var(--bg)}
+.contact h2{font-size:clamp(44px,6.5vw,84px);max-width:14ch}
+.contact .mute{color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.clist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:40px;border-top:1px solid color-mix(in srgb,var(--bg) 25%,var(--ink))}
+.clist a{display:block;padding:20px 20px 20px 0;text-decoration:none;font-size:17px;overflow-wrap:anywhere}
+.clist a small{display:block;font-size:13.5px;opacity:.65;margin-bottom:4px}
+.clist a:hover{color:var(--acc2)}
+@media(max-width:720px){.clist{grid-template-columns:1fr}}
+footer{background:var(--ink);color:var(--bg);opacity:.96;padding:22px max(5vw,18px);font-size:13.5px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;opacity:.6}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="wrap">
+ <a class="mark" href="#top">Miguel Ruiz</a>
+ <div class="links">
+  <a href="#sobre" data-i="nav.about">Sobre mí</a>
+  <a href="#ares" data-i="nav.work">Proyectos</a>
+  <a href="#trayectoria" data-i="nav.path">Trayectoria</a>
+  <a href="#contacto" data-i="nav.contact">Contacto</a>
+ </div>
+ <div class="lang" role="group" aria-label="Idioma / Language">
+  <button type="button" data-l="es" aria-pressed="true">ES</button>
+  <button type="button" data-l="en" aria-pressed="false">EN</button>
+ </div>
+</div></nav>
+
+<header class="band hero" id="top"><div class="wrap">
+ <div>
+  <h1>Miguel <span>Ruiz Ramírez</span></h1>
+  <p class="role" data-i="hero.role">Ingeniero informático · Seguridad ofensiva y desarrollo full stack</p>
+  <p data-i="hero.intro">Diseñé ARES, una plataforma que automatiza un pentest de principio a fin con una IA local que decide el siguiente paso. Me interesa entender cómo se rompen los sistemas para ayudar a construirlos mejor.</p>
+  <div class="btns">
+   <a class="btn solid" href="#contacto" data-i="hero.cta">Hablemos</a>
+   <a class="btn" href="assets/CV_Miguel_Ruiz_Ramirez.pdf" target="_blank" rel="noopener" data-i="hero.cv">Ver CV (PDF)</a>
+   <a class="btn" href="https://github.com/miker-codes" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <p class="where" data-i="hero.where">Málaga, España · Abierto a puestos en Málaga o en remoto</p>
+ </div>
+ <div class="fig" aria-hidden="true">
+  <div class="aura"></div><div class="dots"></div><div class="orbit o2"><i></i></div><div class="orbit"><i></i></div>
+  <div class="portrait"><img src="assets/miguel.jpg" alt="Retrato de Miguel Ruiz Ramírez" width="560" height="560"></div>
+ </div>
+</div></header>
+
+<section class="band" id="sobre"><div class="wrap two">
+ <div>
+  <h2 data-i="about.h">Sobre mí</h2>
+  <ul class="facts">
+   <li><span data-i="about.f1">Grado</span><b data-i="about.f1v">Ing. Informática, UAL</b></li>
+   <li><span data-i="about.f2">TFG</span><b>10 · ARES</b></li>
+   <li><span data-i="about.f3">Inglés</span><b>B2 · Cambridge First</b></li>
+   <li><span data-i="about.f4">Ahora</span><b>42 Málaga</b></li>
+  </ul>
+ </div>
+ <div>
+  <p data-i="about.p1">Soy ingeniero informático por la Universidad de Almería, con doble mención en Sistemas de la Información y Tecnologías de la Información. Desde abril de 2026 me formo también en 42 Málaga, programando en C y Python con aprendizaje entre pares.</p>
+  <p data-i="about.p2">Mi foco es la seguridad ofensiva, pero vengo del desarrollo: he construido aplicaciones completas con React, Node y bases de datos, y tengo base sólida en redes (nivel CCNA) y en cloud con GCP. Esa mezcla me permite tanto atacar un sistema como entender cómo está hecho por dentro.</p>
+  <p data-i="about.p3">Cuando algo no sé hacerlo, lo aprendo y lo resuelvo. Así saqué el inglés, la carrera y un TFG que acabó con un 10.</p>
+ </div>
+</div></section>
+
+<section class="band ares" id="ares"><div class="wrap">
+ <div class="ares-head">
+  <div>
+   <h2>ARES</h2>
+   <p data-i="ares.lead">Plataforma de pentesting semiautomático con IA local. Audita una red de forma autónoma, desde el primer escaneo hasta comprometer equipos y escalar privilegios, y documenta cada paso.</p>
+  </div>
+  <div class="grade"><strong>10</strong><span data-i="ares.grade">Calificación del TFG en la Universidad de Almería</span></div>
+ </div>
+ <figure class="demo">
+  <video src="assets/video/aracni.mp4" poster="assets/video/aracni.jpg" controls muted playsinline preload="none" width="1280" height="696"></video>
+  <figcaption data-i="ares.vid">Aracni, la IA local de ARES, escanea la red, busca vulnerabilidades en paralelo y lanza la explotación; al final, el informe en PDF.</figcaption>
+ </figure>
+ <ol class="chain" aria-label="Fases del pentest">
+  <li><span data-i="ph.1">Descubrimiento</span><small data-i="ph.1s">Escaneo de red con Nmap</small></li>
+  <li><span data-i="ph.2">Enumeración</span><small data-i="ph.2s">Servicios y versiones, scripts NSE</small></li>
+  <li><span data-i="ph.3">Vulnerabilidades</span><small data-i="ph.3s">Cruce con módulos y ExploitDB</small></li>
+  <li><span data-i="ph.4">Explotación</span><small data-i="ph.4s">Metasploit dirigido por la IA</small></li>
+  <li><span data-i="ph.5">Post-explotación</span><small data-i="ph.5s">Sesiones y escalada de privilegios</small></li>
+  <li><span data-i="ph.6">Informe</span><small data-i="ph.6s">PDF trazable al terminar</small></li>
+ </ol>
+ <div class="cols3">
+  <div><h3 data-i="ares.c1h">Metasploit, programado</h3><p data-i="ares.c1">Un proceso persistente de msfconsole elige y configura los módulos de explotación según el servicio y la versión detectados, gestiona las sesiones activas y registra cada intento en base de datos.</p></div>
+  <div><h3 data-i="ares.c2h">Una IA que encadena agentes</h3><p data-i="ares.c2">El agente de IA planifica la estrategia, prioriza vectores de ataque y usa los agentes de la aplicación uno tras otro, alimentándose del resultado de cada uno. Compara varios LLM en local (Ollama) y en servidor propio (OpenWebUI), sin servicios de pago.</p></div>
+  <div><h3 data-i="ares.c3h">Validado en laboratorio real</h3><p data-i="ares.c3">Probado en el laboratorio de la UAL contra Windows Server 2003 y 2012 R2, Windows 10 y Linux Red Hat, incluidos equipos actualizados.</p></div>
+ </div>
+ <ul class="stack" aria-label="Tecnologías de ARES">
+  <li>React</li><li>Node.js / Express</li><li>C</li><li>MySQL</li><li>Nmap NSE</li><li>Metasploit Framework</li><li>Ollama</li><li>OpenWebUI</li><li>jsPDF</li>
+ </ul>
+</div></section>
+
+<section class="band" id="proyectos"><div class="wrap">
+ <h2 data-i="proj.h">Otros proyectos</h2>
+ <div class="proj">
+  <article>
+   <span class="tag" data-i="proj.1t">Premio Feria de las Ideas UAL 2025</span>
+   <h3 data-i="proj.1h">Trazabilidad blockchain agroalimentaria</h3>
+   <p data-i="proj.1">Proyecto de trazabilidad con blockchain para las cadenas de suministro agroalimentarias. Ganó el premio de la Escuela Superior de Ingeniería y me llevó a completar el programa de incubación de startups Misión, en El Ejido, con todas sus clases y mentorías.</p>
+  </article>
+  <article>
+   <span class="tag" data-i="proj.2t">Proyecto propio</span>
+   <h3 data-i="proj.2h">Extensión para VS Code</h3>
+   <video src="assets/video/vscode.mp4" poster="assets/video/vscode.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Demostración de la extensión"></video>
+   <p data-i="proj.2">Sustituye la barra del cursor por un muñeco animado cuyas animaciones crean y borran las letras mientras escribes. La hice porque las alternativas que encontré no me convencían.</p>
+  </article>
+  <article>
+   <span class="tag">42 Málaga</span>
+   <h3 data-i="proj.3h">Cursus de 42</h3>
+   <p data-i="proj.3">Programación en C desde cero: mi propia libc (libft), ft_printf y push_swap, un algoritmo de ordenación con pilas y número mínimo de operaciones. Examen Rank 02 superado y módulo de Python en curso.</p>
+  </article>
+ </div>
+</div></section>
+
+<section class="band" id="trayectoria"><div class="wrap">
+ <h2 data-i="path.h">Trayectoria</h2>
+ <ol class="path">
+  <li><time>2026 –</time><div><h3>Campus 42 Málaga</h3><p data-i="path.1">Fundación Telefónica · Formación intensiva basada en proyectos y aprendizaje entre pares, en C y Python.</p></div></li>
+  <li><time data-i="path.2d">2026</time><div><h3 data-i="path.2h">Grado en Ingeniería Informática</h3><p data-i="path.2">Universidad de Almería · Doble mención en Sistemas y Tecnologías de la Información. Seguridad Informática, Estructuras de Datos y Algoritmos, Bases de Datos, Administración de Redes y Sistemas Operativos (GCP) y Tecnologías de Acceso a Red (CCNA).</p></div></li>
+  <li><time>2025</time><div><h3 data-i="path.3h">Programa de incubación Misión</h3><p data-i="path.3">Seleccionado tras el premio de la Feria de las Ideas. Programa completo de formación y mentorías para startups.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band" id="habilidades"><div class="wrap">
+ <h2 data-i="sk.h">Herramientas</h2>
+ <div class="skills">
+  <div><h3 data-i="sk.1">Seguridad ofensiva</h3><ul><li>Metasploit Framework</li><li>Nmap</li><li>Wireshark</li><li>Kali Linux</li></ul></div>
+  <div><h3 data-i="sk.2">Desarrollo</h3><ul><li>JavaScript · React</li><li>Node.js / Express</li><li>C · Java · Python</li><li>HTML / CSS · APIs REST</li></ul></div>
+  <div><h3 data-i="sk.3">Datos e infraestructura</h3><ul><li>SQL / MySQL</li><li>Google Cloud (GCP)</li><li>Docker · Linux</li><li>Git / GitHub</li></ul></div>
+  <div><h3 data-i="sk.4">Idiomas</h3><ul><li data-i="sk.4a">Español · nativo</li><li data-i="sk.4b">Inglés · B2 Cambridge First</li></ul></div>
+ </div>
+</div></section>
+
+<section class="band contact" id="contacto"><div class="wrap">
+ <h2 data-i="ct.h">¿Buscas a alguien para tu equipo?</h2>
+ <p class="mute" data-i="ct.p">Busco mi primera oportunidad en tecnología, en desarrollo, sistemas o seguridad, con la ciberseguridad como el área en la que más quiero crecer. En Málaga o en remoto.</p>
+ <div class="clist">
+  <a href="mailto:mig.ruiz.ram@gmail.com"><small>Email</small>mig.ruiz.ram@gmail.com</a>
+  <a href="https://www.linkedin.com/in/miker-codes/" target="_blank" rel="noopener"><small>LinkedIn</small>in/miker-codes</a>
+  <a href="https://github.com/miker-codes" target="_blank" rel="noopener"><small>GitHub</small>miker-codes</a>
+ </div>
+</div></section>
+<footer><div class="wrap"><span>© 2026 Miguel Ruiz Ramírez</span><span>Málaga</span></div></footer>
+
+<script>
+{
+const EN={
+"nav.about":"About","nav.work":"Projects","nav.path":"Background","nav.contact":"Contact",
+"hero.role":"Computer engineer · Offensive security and full-stack development",
+"hero.intro":"I built ARES, a platform that automates a penetration test end to end, with a local AI deciding the next step. I want to understand how systems break so I can help build them better.",
+"hero.cta":"Get in touch","hero.cv":"View CV (PDF, Spanish)","hero.where":"Málaga, Spain · Open to roles in Málaga or remote",
+"about.h":"About me","about.f1":"Degree","about.f1v":"Computer Engineering, UAL","about.f2":"Thesis","about.f3":"English","about.f4":"Now",
+"about.p1":"I hold a degree in Computer Engineering from the University of Almería, with a double specialization in Information Systems and Information Technologies. Since April 2026 I've also been training at 42 Málaga, writing C and Python through peer learning.",
+"about.p2":"My focus is offensive security, but I come from development: I've built complete applications with React, Node and databases, and I have a solid grounding in networking (CCNA level) and cloud with GCP. That mix lets me attack a system and also understand how it's built inside.",
+"about.p3":"When I don't know how to do something, I learn it and get it done. That's how I got my English certificate, my degree, and a final-year project graded 10/10.",
+"ares.lead":"A semi-automated penetration testing platform with a local AI. It audits a network on its own, from the first scan to compromising machines and escalating privileges, and documents every step.",
+"ares.grade":"Final-year project grade at the University of Almería (out of 10)",
+"ph.1":"Discovery","ph.1s":"Network scanning with Nmap","ph.2":"Enumeration","ph.2s":"Services, versions, NSE scripts","ph.3":"Vulnerabilities","ph.3s":"Matched to modules and ExploitDB","ph.4":"Exploitation","ph.4s":"Metasploit driven by the AI","ph.5":"Post-exploitation","ph.5s":"Sessions and privilege escalation","ph.6":"Report","ph.6s":"Traceable PDF at the end",
+"ares.c1h":"Metasploit, programmed","ares.c1":"A persistent msfconsole process selects and configures exploit modules based on the detected service and version, manages active sessions and logs every attempt to the database.",
+"ares.c2h":"An AI that chains agents","ares.c2":"The AI agent plans the attack strategy, prioritizes vectors and calls the app's agents one after another, feeding each result into the next. It benchmarks several LLMs running locally (Ollama) and on a self-hosted server (OpenWebUI), with no paid services.",
+"ares.c3h":"Tested in a real lab","ares.c3":"Validated in the University of Almería lab against Windows Server 2003 and 2012 R2, Windows 10 and Red Hat Linux, including fully updated machines.",
+"proj.h":"Other projects","ares.vid":"Aracni, ARES's local AI, scans the network, hunts for vulnerabilities in parallel and launches the exploitation; at the end, the PDF report.","proj.1t":"UAL Ideas Fair Award 2025","proj.1h":"Blockchain traceability for agri-food",
+"proj.1":"A blockchain traceability project for agri-food supply chains. It won the School of Engineering's award and led me to complete the Misión startup incubation program in El Ejido, with all its classes and mentoring.",
+"proj.2t":"Side project","proj.2h":"VS Code extension","proj.2":"Replaces the cursor bar with an animated character whose animations create and delete letters as you type. I made it because the alternatives I found weren't good enough.",
+"proj.3h":"42 cursus","proj.3":"C from scratch: my own libc (libft), ft_printf and push_swap, a stack-sorting algorithm that minimizes operations. Passed the Rank 02 exam; Python module in progress.",
+"path.h":"Background","path.1":"Fundación Telefónica · Intensive project-based, peer-to-peer training in C and Python.",
+"path.2d":"2026","path.2h":"BSc in Computer Engineering","path.2":"University of Almería · Double specialization in Information Systems and Information Technologies. Computer Security, Data Structures and Algorithms, Databases, Network and OS Administration (GCP), and Network Access Technologies (CCNA).",
+"path.3h":"Misión incubation program","path.3":"Selected after the Ideas Fair award. Completed the full startup training and mentoring program.",
+"sk.h":"Tools","sk.1":"Offensive security","sk.2":"Development","sk.3":"Data and infrastructure","sk.4":"Languages","sk.4a":"Spanish · native","sk.4b":"English · B2 Cambridge First",
+"ct.h":"Looking for someone to join your team?","ct.p":"I'm looking for my first role in tech, in development, systems or security, with cybersecurity as the area I most want to grow in. Based in Málaga, open to remote."
+};
+const els=[...document.querySelectorAll('[data-i]')];
+const ES={};els.forEach(e=>ES[e.dataset.i]=e.innerHTML);
+const btns=[...document.querySelectorAll('.lang button')];
+function setLang(l){
+ const d=l==='en'?EN:ES;
+ els.forEach(e=>{const v=d[e.dataset.i];if(v!=null)e.innerHTML=v;});
+ document.documentElement.lang=l;
+ btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===l)));
+ try{localStorage.setItem('lang',l)}catch(_){}
+}
+btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l)));
+let start='es';
+try{start=localStorage.getItem('lang')||((navigator.language||'es').startsWith('es')?'es':'en')}catch(_){}
+if(start==='en')setLang('en');
+
+}
+</script>
+</body>
+</html>
